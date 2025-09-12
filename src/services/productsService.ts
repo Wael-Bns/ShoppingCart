@@ -1,0 +1,44 @@
+import axios from "axios";
+import type { CategoryType, ProductType } from "../types";
+
+const API_URL = "https://api.escuelajs.co/api/v1";
+
+const api = axios.create({
+    baseURL:API_URL,
+    timeout:10000
+})
+
+export async function getProducts(): Promise<ProductType[]>{
+    try{
+        const products = await api.get("/products",{});
+        return products.data;
+    }
+    catch(error){
+        throw new Error(`getProducts function error : ${error}`);
+    }
+}
+
+export async function getCategories(): Promise<CategoryType[]>{
+    try{
+        const categories = await api.get("/categories",{});
+        return categories.data;
+    }
+    catch(error){
+        throw new Error(`getCategories function error : ${error}`);
+    }
+}
+
+export async function getProductsByCategory(id:number): Promise<ProductType[]>{
+    try{
+        const products = await api.get("/products",{
+            params:{
+                categoryId:id,
+            }
+        });
+        return products.data;
+    }
+    catch(err){
+        throw new Error(`getProductsByCategory function error : ${err}`);
+    }
+}
+
