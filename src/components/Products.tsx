@@ -15,6 +15,7 @@ export default function Products(){
         try{
             setLoading(true);
             const list = await getProducts();
+            setError(false);
             setProducts(list);
         }
         catch(err){
@@ -30,7 +31,7 @@ export default function Products(){
     return (<div className="products">
         {loading && <CircularProgress />}
         {!error && products?.map(p => (
-            <ProductCard product={p} />
+            <ProductCard product={p} key={p.id}/>
         ))}
         {error && <Alert severity="error"/>}
     </div>);
