@@ -28,11 +28,11 @@ export async function getCategories(): Promise<CategoryType[]>{
     }
 }
 
-export async function getProductsByCategory(id:number): Promise<ProductType[]>{
+export async function getProductsByCategory(slug:string|undefined): Promise<ProductType[]>{
     try{
         const products = await api.get("/products",{
             params:{
-                categoryId:id,
+                categorySlug:slug,
             }
         });
         return products.data;

@@ -2,6 +2,7 @@ import { AppBar, Button, InputBase, Menu, MenuItem, Toolbar } from '@mui/materia
 import { useEffect, useState } from 'react';
 import type { CategoryType } from '../types';
 import { getCategories } from '../services/productsService';
+import { Link } from 'react-router-dom';
 
 
 function capitalizeFirstLetter(str: string) {
@@ -11,7 +12,7 @@ function capitalizeFirstLetter(str: string) {
 
 export default function Navbar(){
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);    
-    const [categories, setCategories] = useState<CategoryType[] | null>([]);
+    const [categories, setCategories] = useState<CategoryType[]>([]);
     const open = Boolean(anchorEl);
 
     useEffect(() => {
@@ -38,7 +39,7 @@ export default function Navbar(){
         <AppBar position='fixed' className='app-bar'>
             <Toolbar>
                 {/* Home Button */}
-                <Button variant='outlined'>Home</Button>
+                <Link to="/products"><Button variant='outlined'>Home</Button></Link>
                 {/* Categories Button ----> display menu*/}
                 <Button
                 id='basic-button'
@@ -59,7 +60,14 @@ export default function Navbar(){
                 }}
                 onClose={handleClose}
                 >
-                {categories?.map(c => <MenuItem key={c.slug} id={c.slug}>{capitalizeFirstLetter(c.name)}</MenuItem>)}
+                {categories?.map(c => 
+                    <MenuItem 
+                        key={c.slug}
+                        component={Link}
+                        to={`/products/${c.slug}`}
+                        onClick={handleClose}
+                    >{capitalizeFirstLetter(c.name)}</MenuItem>)}
+                
                 </Menu>
                 <InputBase placeholder='Search for a product ...'/>
                 <Button>Profile</Button>

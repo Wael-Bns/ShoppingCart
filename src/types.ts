@@ -21,3 +21,16 @@ export interface ProductType{
 export interface ProductCardProps{
     product: ProductType;
 }
+
+export interface ProductsReducerParams{
+    products: ProductType[];
+    action: object;
+}
+
+export interface ProductsProps{
+    products: ProductType[];
+}
+
+export interface NavBarProps{
+    handle: (e:React.MouseEvent<HTMLLIElement,MouseEvent>) => void;
+}
