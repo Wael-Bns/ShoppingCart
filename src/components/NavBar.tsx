@@ -39,7 +39,7 @@ export default function Navbar(){
         <AppBar position='fixed' className='app-bar'>
             <Toolbar>
                 {/* Home Button */}
-                <Link to="/products"><Button variant='outlined'>Home</Button></Link>
+                <Link to=""><Button variant='outlined'>Home</Button></Link>
                 {/* Categories Button ----> display menu*/}
                 <Button
                 id='basic-button'
@@ -64,7 +64,7 @@ export default function Navbar(){
                     <MenuItem 
                         key={c.slug}
                         component={Link}
-                        to={`/products/${c.slug}`}
+                        to={`${c.slug}`}
                         onClick={handleClose}
                     >{capitalizeFirstLetter(c.name)}</MenuItem>)}
                 
