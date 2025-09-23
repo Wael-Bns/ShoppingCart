@@ -1,17 +1,26 @@
 import { Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import type { CartItemType } from "../types";
+
+type Action = 
+{
+  type:string,
+  id:string,
+  quantity:string
+}|
+{
+  type:string,
+  id:string
+}
+
+type State = CartItemType[];
 
 
 export default function Cart(){
     const [editingId, setEditingId] = useState<string>("");
     const [q, setQ] = useState("");
-    const [products, setProducts ] = useState<CartItemType[]>([]);
-
-    useEffect(() => {
-      const cart:CartItemType[] = JSON.parse(localStorage.getItem("cart") || "[]");
-      setProducts(cart);
-    },[])
+    // const [products, setProducts ] = useState<CartItemType[]>([]);
+    const [products,dispatch] = useReducer(cartReducer,JSON.parse(localStorage.getItem("cart") || "[]"));
 
     let sum = 0;
     for(let i=0;i<products.length;i++){
@@ -22,16 +31,38 @@ export default function Cart(){
       setEditingId(id);
       setQ(quantity);
     }
+
     const handleSave = (id: string) =>{
       setEditingId("");
-      const newP = products.map(p => p.id === id ? {...p,quantity:Number(q)}:p); 
-      setProducts(newP);
-      localStorage.setItem("cart",JSON.stringify(newP));
+      dispatch({
+        type:"saveQuantity",
+        id:id,
+        quantity:q
+      })
     }
+
     const handleDelete = (id:string) => {
-      const newP = products.filter(p => p.id !== id);
-      setProducts(newP);
-      localStorage.setItem("cart",JSON.stringify(newP));
+      dispatch({
+        type:"delete",
+        id:id
+      })
+    }
+
+    function cartReducer(prevState:State,action:Action){
+      switch (action.type){
+        case "saveQuantity" :{
+          const newP:State = prevState.map(p => p.id === action.id ? {...p,quantity:Number(q)}:p);
+          localStorage.setItem("cart",JSON.stringify(newP));
+          return newP;
+        }
+        case "delete":{
+          const newP = prevState.filter(p => p.id !== action.id);
+          localStorage.setItem("cart",JSON.stringify(newP));
+          return newP;
+        }
+        default:
+          return prevState;
+      }
     }
 
     return (<>
