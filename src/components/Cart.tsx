@@ -1,13 +1,17 @@
 import { Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CartItemType } from "../types";
 
 
 export default function Cart(){
     const [editingId, setEditingId] = useState<string>("");
     const [q, setQ] = useState("");
+    const [products, setProducts ] = useState<CartItemType[]>([]);
 
-    let products:CartItemType[] = JSON.parse(localStorage.getItem("cart") || "[]");
+    useEffect(() => {
+      const cart:CartItemType[] = JSON.parse(localStorage.getItem("cart") || "[]");
+      setProducts(cart);
+    },[])
 
     let sum = 0;
     for(let i=0;i<products.length;i++){
@@ -20,12 +24,14 @@ export default function Cart(){
     }
     const handleSave = (id: string) =>{
       setEditingId("");
-      products = products.map(p => p.id === id ? {...p,quantity:Number(q)}:p);
-      localStorage.setItem("cart",JSON.stringify(products));
+      const newP = products.map(p => p.id === id ? {...p,quantity:Number(q)}:p); 
+      setProducts(newP);
+      localStorage.setItem("cart",JSON.stringify(newP));
     }
     const handleDelete = (id:string) => {
-      products = products.filter(p => p.id !== id);
-      localStorage.setItem("cart",JSON.stringify(products));
+      const newP = products.filter(p => p.id !== id);
+      setProducts(newP);
+      localStorage.setItem("cart",JSON.stringify(newP));
     }
 
     return (<>
