@@ -14,7 +14,6 @@ export default function Products(){
     }
     
     return (<div className="products">
-        
         {products?.map(p => (
             <ProductCard product={p} key={p.id}/>
         ))}

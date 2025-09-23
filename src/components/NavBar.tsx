@@ -71,7 +71,7 @@ export default function Navbar(){
                 </Menu>
                 <InputBase placeholder='Search for a product ...'/>
                 <Button>Profile</Button>
-                <Button>Cart</Button>
+                <Link to="/cart"><Button variant='outlined'>Cart</Button></Link>
             </Toolbar>
         </AppBar>
     );

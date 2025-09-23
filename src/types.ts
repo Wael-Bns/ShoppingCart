@@ -34,3 +34,10 @@ export interface ProductsProps{
 export interface NavBarProps{
     handle: (e:React.MouseEvent<HTMLLIElement,MouseEvent>) => void;
 }
+
+export interface CartItemType{
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+}

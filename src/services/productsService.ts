@@ -42,3 +42,18 @@ export async function getProductsByCategory(slug:string|undefined): Promise<Prod
     }
 }
 
+export async function getProductById(id: string):Promise<ProductType>{
+    try{
+        const product = await api.get(`/products`,
+            {
+                params:{
+                    id:id
+                }
+            }
+        )
+        return product.data;
+    }
+    catch(err){
+        throw new Error(`getProductById function failed ${err}`);
+    }
+}
